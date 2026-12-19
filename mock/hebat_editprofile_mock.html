@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HEBAT: Edit profile | HEBAT</title>
+  <link rel="stylesheet" href="../content/content.css">
+  <style>
+    /* Classic fallback styles for Moodle edit profile */
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f0f2f5; margin: 0; padding: 1rem; color: #333; }
+    .moodle-header { background: #0f3b7d; color: white; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; }
+    .breadcrumb a { color: #fde047; text-decoration: none; }
+    .mform { background: white; border: 1px solid #ddd; border-radius: 6px; padding: 1.5rem; }
+    .btn { padding: 0.5rem 1rem; border-radius: 4px; border: 1px solid #ccc; cursor: pointer; }
+    .btn-primary { background: #0284c7; color: white; border: none; }
+    .btn-secondary { background: #f1f5f9; color: #334155; }
+  </style>
+</head>
+<body id="page-user-edit" class="pagelayout-standard">
+
+  <div id="page-wrapper">
+    <div id="page-header" class="moodle-header">
+      <div class="breadcrumb">
+        <nav aria-label="Breadcrumb">
+          <span class="breadcrumb-item"><a href="hebat_real_mock.html">Dashboard</a></span> /
+          <span class="breadcrumb-item"><a href="hebat_profile_mock.html">434250000 MAHASISWA DEMO</a></span> /
+          <span class="breadcrumb-item">Edit profile</span>
+        </nav>
+      </div>
+      <h1>Edit profile</h1>
+    </div>
+
+    <div id="region-main">
+      <div role="main">
+        <!-- Native Moodle Edit Profile Form -->
+        <form class="mform" id="mform1" method="post" action="hebat_profile_mock.html" enctype="multipart/form-data">
+          <input type="hidden" name="id" value="10001">
+          <input type="hidden" name="returnto" value="profile">
+          <input type="hidden" name="sesskey" value="demoSessKey123">
+
+          <!-- Fieldset 1: General Info -->
+          <fieldset class="clearfix" id="id_moodle">
+            <legend class="ftoggler">Umum</legend>
+            <div class="fcontainer clearfix">
+              <div class="form-group row fitem">
+                <div class="col-md-3 col-form-label">
+                  <label for="id_firstname">Nama Depan</label>
+                </div>
+                <div class="col-md-9 felement">
+                  <input type="text" class="form-control" name="firstname" id="id_firstname" value="434250000 MAHASISWA">
+                </div>
+              </div>
+
+              <div class="form-group row fitem">
+                <div class="col-md-3 col-form-label">
+                  <label for="id_lastname">Nama Belakang</label>
+                </div>
+                <div class="col-md-9 felement">
+                  <input type="text" class="form-control" name="lastname" id="id_lastname" value="DEMO">
+                </div>
+              </div>
+
+              <div class="form-group row fitem">
+                <div class="col-md-3 col-form-label">
+                  <label for="id_email">Alamat Email</label>
+                </div>
+                <div class="col-md-9 felement">
+                  <input type="text" class="form-control" name="email" id="id_email" value="mahasiswa.demo@vokasi.unair.ac.id">
+                </div>
+              </div>
+
+              <div class="form-group row fitem">
+                <div class="col-md-3 col-form-label">
+                  <label for="id_city">Kota / Domisili</label>
+                </div>
+                <div class="col-md-9 felement">
+                  <input type="text" class="form-control" name="city" id="id_city" value="Surabaya">
+                </div>
+              </div>
+
+              <div class="form-group row fitem">
+                <div class="col-md-3 col-form-label">
+                  <label for="id_description">Deskripsi Diri</label>
+                </div>
+                <div class="col-md-9 felement">
+                  <textarea class="form-control" name="description" id="id_description" rows="4">Mahasiswa D4 Teknik Informatika UNAIR angkatan 2025 dengan fokus peminatan Software Engineering, Modern Web Development, dan Cloud Infrastructure.</textarea>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Fieldset 2: User picture -->
+          <fieldset class="clearfix" id="id_moodle_picture">
+            <legend class="ftoggler">Foto Pengguna</legend>
+            <div class="fcontainer clearfix">
+              <div class="form-group row fitem">
+                <div class="col-md-3 col-form-label">
+                  <label>Foto Saat Ini</label>
+                </div>
+                <div class="col-md-9 felement">
+                  <img src="../assets/unair_logo.png" width="64" height="64" style="border-radius:50%; border:2px solid #ddd;" alt="Foto saat ini">
+                </div>
+              </div>
+
+              <div class="form-group row fitem">
+                <div class="col-md-3 col-form-label">
+                  <label for="id_imagefile">Foto Baru</label>
+                </div>
+                <div class="col-md-9 felement">
+                  <div class="filemanager-container card" style="padding: 1.5rem; text-align: center; border: 2px dashed #bbb; background: #fafafa; border-radius: 8px;">
+                    <p style="margin: 0; color: #555;">Seret dan lepas file foto Anda di sini (Maksimum 5MB, format .jpg / .png)</p>
+                    <button type="button" class="btn btn-secondary" style="margin-top: 0.75rem;">+ Tambah Berkas Foto</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Action buttons -->
+          <div class="form-group row fitem fitem_actionbuttons" id="fgroup_id_buttonar">
+            <div class="col-md-9 offset-md-3 felement" style="display: flex; gap: 0.75rem;">
+              <input type="submit" class="btn btn-primary" name="submitbutton" id="id_submitbutton" value="Perbarui Profil">
+              <a href="hebat_profile_mock.html" class="btn btn-secondary" id="id_cancel" style="text-decoration:none; display:inline-flex; align-items:center;">Batal</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="../content/moodle-parser.js"></script>
+  <script src="../content/content.js"></script>
+</body>
+</html>

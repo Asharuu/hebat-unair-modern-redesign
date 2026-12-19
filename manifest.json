@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "HEBAT UNAIR - Modern Redesign",
+  "version": "1.0.0",
+  "description": "Transformasi antarmuka E-Learning HEBAT UNAIR (Moodle) menjadi dashboard modern, estetik, dan produktif.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://hebat.elearning.unair.ac.id/*",
+        "*://*.elearning.unair.ac.id/*",
+        "file:///*hebat_mock.html*",
+        "file:///*hebat_real_mock.html*",
+        "file:///*mock*.html*"
+      ],
+      "js": [
+        "content/moodle-parser.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/*",
+        "content/content.css"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

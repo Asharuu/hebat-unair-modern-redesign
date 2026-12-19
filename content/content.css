@@ -1,0 +1,3697 @@
+/* ==========================================================================
+   HEBAT UNAIR - Modern Redesign (Hallmark Theme: Garden / Botanical Almanac)
+   Inspired by Hollowback Apiary (https://www.usehallmark.com/examples/garden-01/)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* --- CSS Variables & Design Tokens (Garden Almanac) --- */
+:root {
+  --font-display: "Young Serif", ui-serif, Georgia, serif;
+  --font-body:    "Hanken Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label:   "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* ── Light Mode (Warm Oat-Cream Botanical Almanac) ── */
+  --color-paper:    oklch(95.5% 0.022 92);   /* warm oat cream */
+  --color-paper-2:  oklch(92.5% 0.026 92);   /* tinted botanical band */
+  --color-paper-3:  oklch(88.5% 0.030 90);   /* deeper card / hover */
+  --color-rule:     oklch(83%   0.028 115);  /* soft green-grey hairline */
+  --color-rule-2:   oklch(62%   0.045 132);  /* mossy rule */
+  --color-muted:    oklch(48%   0.040 138);  /* botanical muted */
+  --color-ink:      oklch(24%   0.052 152);  /* botanical ink (near-black green) */
+  --color-ink-2:    oklch(33%   0.050 150);  /* deep green body */
+
+  /* ── Accents ── */
+  --color-accent:     oklch(47% 0.13  140);  /* living leaf-green */
+  --color-accent-press: oklch(42% 0.135 142);
+  --color-accent-2:   oklch(54% 0.14  46);   /* earthy clay / terracotta */
+  --color-honey:      oklch(74% 0.155 80);   /* warm honey gold */
+  --color-honey-deep: oklch(63% 0.165 66);   /* deeper honey */
+  --color-accent-ink: oklch(96% 0.02  92);   /* cream text on solid fills */
+
+  --tint-moss: oklch(47% 0.13 140 / 0.10);
+  --tint-clay: oklch(54% 0.14 46  / 0.10);
+  --tint-comb: oklch(74% 0.155 80 / 0.16);
+
+  /* Status Colors */
+  --status-urgent-bg:   oklch(96% 0.04 46 / 0.18);
+  --status-urgent-text: oklch(52% 0.15 46);
+  --status-urgent-rule: oklch(70% 0.10 46);
+
+  --status-overdue-bg:   oklch(94% 0.06 35 / 0.16);
+  --status-overdue-text: oklch(48% 0.16 35);
+  --status-overdue-rule: oklch(68% 0.12 35);
+
+  --status-warning-bg:   oklch(96% 0.05 80 / 0.22);
+  --status-warning-text: oklch(56% 0.14 75);
+  --status-warning-rule: oklch(75% 0.12 80);
+
+  --status-success-bg:   oklch(96% 0.04 140 / 0.18);
+  --status-success-text: oklch(45% 0.13 140);
+  --status-success-rule: oklch(70% 0.10 140);
+
+  /* Elevation */
+  --shadow-card:       0 14px 34px -20px oklch(24% 0.05 150 / 0.16), 0 1px 2px oklch(24% 0.05 150 / 0.06);
+  --shadow-card-hover: 0 22px 45px -20px oklch(24% 0.05 150 / 0.24), 0 2px 4px oklch(24% 0.05 150 / 0.08);
+
+  --radius-card: 12px;
+  --radius-pill: 9999px;
+  --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Dark Theme (Night Garden / Botanical Night) --- */
+[data-hebat-theme="dark"],
+[data-theme="dark"] {
+  --color-paper:    #0e1511;
+  --color-paper-2:  #15201a;
+  --color-paper-3:  #1e2b23;
+  --color-rule:     #28382f;
+  --color-rule-2:   #3f5446;
+  --color-muted:    #8da394;
+  --color-ink:      #f3efe6;
+  --color-ink-2:    #ded8cc;
+
+  --color-accent:     #52b788;
+  --color-accent-press: #40916c;
+  --color-accent-2:   #e07a5f;
+  --color-honey:      #f4a261;
+  --color-honey-deep: #e76f51;
+  --color-accent-ink: #0e1511;
+
+  --tint-moss: rgba(82, 183, 136, 0.12);
+  --tint-clay: rgba(224, 122, 95, 0.14);
+  --tint-comb: rgba(244, 162, 97, 0.16);
+
+  --status-urgent-bg:   rgba(224, 122, 95, 0.16);
+  --status-urgent-text: #f87171;
+  --status-urgent-rule: rgba(224, 122, 95, 0.35);
+
+  --status-overdue-bg:   rgba(235, 87, 87, 0.18);
+  --status-overdue-text: #ff7675;
+  --status-overdue-rule: rgba(235, 87, 87, 0.38);
+
+  --status-warning-bg:   rgba(244, 162, 97, 0.16);
+  --status-warning-text: #fbbf24;
+  --status-warning-rule: rgba(244, 162, 97, 0.35);
+
+  --status-success-bg:   rgba(82, 183, 136, 0.16);
+  --status-success-text: #4ade80;
+  --status-success-rule: rgba(82, 183, 136, 0.35);
+
+  --shadow-card:       0 14px 34px -16px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 24px 48px -18px rgba(0, 0, 0, 0.7);
+}
+
+/* Hide original Moodle layout when Modern Garden Mode is Active */
+body.hebat-modern-active > *:not(#hebat-modern-app):not(#hebat-floating-toggle):not(.modal):not(.swal2-container):not(.moodle-dialogue):not(.yui3-panel):not([role="dialog"]) {
+  display: none !important;
+}
+
+body.hebat-modern-active {
+  background-color: var(--color-paper) !important;
+  color: var(--color-ink-2) !important;
+  font-family: var(--font-body) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: clip !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   HEBAT Modern Application Root Container
+   ========================================================================== */
+#hebat-modern-app {
+  min-height: 100vh;
+  background-color: var(--color-paper);
+  font-family: var(--font-body);
+  color: var(--color-ink-2);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+#hebat-modern-app * {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* ==========================================================================
+   N6 · NEWSPAPER MASTHEAD (Almanac Header)
+   ========================================================================== */
+.hebat-masthead {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background: color-mix(in oklch, var(--color-paper) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-rule-2);
+  box-shadow: 0 1px 0 var(--color-rule);
+  transition: var(--transition);
+}
+
+.hebat-masthead-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0.75rem 2rem;
+}
+
+/* Main Masthead Bar */
+.hebat-masthead-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.hebat-brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-decoration: none;
+  color: var(--color-ink);
+}
+
+.hebat-brand-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  transition: transform 0.2s ease;
+}
+
+.hebat-brand-link:hover .hebat-brand-logo {
+  transform: scale(1.05);
+}
+
+.hebat-brand-titles {
+  display: flex;
+  flex-direction: column;
+}
+
+.hebat-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.hebat-sub-wordmark {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+}
+
+/* Nav Tabs */
+.hebat-nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--color-paper-2);
+  padding: 0.25rem 0.35rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-rule);
+}
+
+.hebat-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.hebat-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hebat-tab-icon svg,
+.hebat-theme-btn svg,
+.hebat-act-icon svg,
+.hebat-status-icon svg,
+.hebat-portal-item svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+.hebat-tab-btn:hover {
+  color: var(--color-ink);
+  background: var(--color-paper-3);
+}
+
+.hebat-tab-btn.active {
+  background: var(--color-paper);
+  color: var(--color-accent);
+  border-color: var(--color-rule-2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.hebat-tab-counter {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  background: var(--tint-moss);
+  color: var(--color-accent);
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-pill);
+}
+
+.hebat-tab-btn.active .hebat-tab-counter {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Actions */
+.hebat-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hebat-theme-btn {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 1rem;
+}
+
+.hebat-theme-btn:hover {
+  background: var(--tint-moss);
+  border-color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+/* User Menu Wrapper & Dropdown */
+.hebat-user-menu-wrapper {
+  position: relative;
+}
+
+.hebat-user-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.8rem 0.3rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+  user-select: none;
+}
+
+.hebat-user-badge:hover,
+.hebat-user-badge.menu-open {
+  background: var(--color-paper-3);
+  border-color: var(--color-accent);
+}
+
+.hebat-user-chevron {
+  display: flex;
+  align-items: center;
+  color: var(--color-muted);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hebat-user-badge.menu-open .hebat-user-chevron {
+  transform: rotate(180deg);
+  color: var(--color-accent);
+}
+
+.hebat-user-dropdown {
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: 0;
+  width: 250px;
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  box-shadow: 0 16px 36px -10px oklch(24% 0.05 150 / 0.3);
+  padding: 0.5rem;
+  z-index: 500;
+  display: none;
+  flex-direction: column;
+  animation: hebatDropdownFadeIn 0.15s ease-out;
+}
+
+@keyframes hebatDropdownFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hebat-user-dropdown.show {
+  display: flex;
+}
+
+.hebat-dropdown-user-header {
+  padding: 0.65rem 0.75rem 0.4rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hebat-dropdown-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hebat-dropdown-role {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hebat-dropdown-divider {
+  height: 1px;
+  background: var(--color-rule);
+  margin: 0.4rem 0;
+}
+
+.hebat-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-ink-2);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.hebat-dropdown-item:hover {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+.hebat-dropdown-item svg {
+  color: var(--color-muted);
+  flex-shrink: 0;
+}
+
+.hebat-dropdown-item:hover svg {
+  color: var(--color-accent);
+}
+
+.hebat-dropdown-item.logout {
+  color: var(--color-accent-2);
+}
+
+.hebat-dropdown-item.logout:hover {
+  background: var(--tint-clay);
+  color: var(--color-accent-2);
+}
+
+.hebat-dropdown-item.logout svg {
+  color: var(--color-accent-2);
+}
+
+/* ==========================================================================
+   Notification Popover Component (Hallmark / Botanical Spec)
+   ========================================================================== */
+.hebat-notif-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.hebat-notif-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: var(--transition);
+}
+
+.hebat-notif-btn:hover {
+  background: var(--color-paper-3);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.hebat-notif-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #e63946;
+  color: #ffffff;
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 17px;
+  height: 17px;
+  line-height: 17px;
+  text-align: center;
+  border-radius: 9999px;
+  padding: 0 4px;
+  box-shadow: 0 2px 5px rgba(230, 57, 70, 0.4);
+}
+
+.hebat-notif-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 380px;
+  max-width: 90vw;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: none;
+  flex-direction: column;
+  z-index: 1050;
+  overflow: hidden;
+  animation: hebatFadeSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hebat-notif-dropdown.show {
+  display: flex;
+}
+
+.hebat-notif-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+}
+
+.hebat-notif-title {
+  font-family: var(--font-label);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  letter-spacing: -0.01em;
+}
+
+.hebat-notif-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hebat-notif-action-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.hebat-notif-action-btn:hover {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+.hebat-notif-body {
+  max-height: 380px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+}
+
+.hebat-notif-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  text-decoration: none;
+  position: relative;
+  transition: background 0.15s ease;
+}
+
+.hebat-notif-item:last-child {
+  border-bottom: none;
+}
+
+.hebat-notif-item:hover {
+  background: var(--color-paper-2);
+}
+
+.hebat-notif-item.unread {
+  background: rgba(11, 59, 112, 0.04);
+}
+
+[data-hebat-theme="dark"] .hebat-notif-item.unread {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.hebat-notif-item-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.hebat-notif-icon-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-rule);
+}
+
+.hebat-notif-icon-fallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-paper-3);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.hebat-notif-item-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.hebat-notif-item-text {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--color-ink);
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.hebat-notif-item.unread .hebat-notif-item-text {
+  font-weight: 600;
+}
+
+.hebat-notif-item-time {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  margin-top: 0.25rem;
+}
+
+.hebat-notif-unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+.hebat-notif-footer {
+  padding: 0.65rem 1rem;
+  border-top: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+  text-align: center;
+}
+
+.hebat-notif-see-all {
+  font-family: var(--font-label);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.hebat-notif-see-all:hover {
+  text-decoration: underline;
+}
+
+.hebat-notif-empty {
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.hebat-notif-empty-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 0.75rem auto;
+  border-radius: 50%;
+  background: var(--color-paper-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+}
+
+.hebat-notif-empty p {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* Sembunyikan popover asli Moodle agar tidak overlap atau double */
+.popover-region-notifications .popover-region-container {
+  display: none !important;
+}
+
+.hebat-avatar-img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--color-rule-2);
+}
+
+.hebat-avatar-fallback {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hebat-user-fullname {
+  font-size: 0.82rem;
+  font-weight: 600;
+  max-width: 140px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   Main Container
+   ========================================================================== */
+.hebat-main-container {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 2rem 2rem 8.5rem 2rem;
+  width: 100%;
+}
+
+.hebat-pane {
+  display: none;
+  animation: hebatFade 0.25s ease forwards;
+}
+
+.hebat-pane.active {
+  display: block;
+}
+
+@keyframes hebatFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   DASHBOARD VIEW (Garden Almanac Layout)
+   ========================================================================== */
+.hebat-hero-almanac {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  padding: 2.25rem 2.5rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hebat-hero-almanac::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-honey) 50%, var(--color-accent-2) 100%);
+}
+
+.hebat-hero-tagline {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.hebat-hero-headline {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  line-height: 1.2;
+  margin: 0 0 0.65rem 0;
+  letter-spacing: -0.01em;
+}
+
+.hebat-hero-quote {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  max-width: 580px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.hebat-hero-stats {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.hebat-stat-card {
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  padding: 1rem 1.4rem;
+  text-align: center;
+  min-width: 120px;
+}
+
+.hebat-stat-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-ink);
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.hebat-stat-lbl {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* 2-Column Grid */
+.hebat-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .hebat-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hebat-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hebat-section-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.hebat-see-all {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: var(--transition);
+}
+
+.hebat-see-all:hover {
+  color: var(--color-accent-press);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   TASK CALENDAR WIDGET (Modern Botanical Almanac Monthly Grid)
+   ========================================================================== */
+.hebat-calendar-card {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hebat-calendar-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-honey) 100%);
+}
+
+.hebat-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hebat-cal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hebat-cal-header-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--tint-moss);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-rule-2);
+  flex-shrink: 0;
+}
+
+.hebat-cal-title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  margin: 0 0 0.15rem 0;
+  line-height: 1.2;
+}
+
+.hebat-cal-subtitle {
+  font-family: var(--font-label);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.hebat-cal-nav-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hebat-cal-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  padding: 0;
+}
+
+.hebat-cal-nav-btn:hover {
+  background: var(--color-paper-3);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.hebat-cal-today-btn {
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.hebat-cal-today-btn:hover {
+  background: var(--tint-moss);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.hebat-cal-grid-wrapper {
+  margin-bottom: 1.25rem;
+}
+
+.hebat-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+
+.hebat-cal-weekdays span {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  padding: 0.35rem 0;
+}
+
+.hebat-cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.hebat-cal-cell {
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  min-height: 48px;
+  padding: 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  user-select: none;
+}
+
+.hebat-cal-cell:hover {
+  border-color: var(--color-accent);
+  background: var(--tint-moss);
+  transform: translateY(-1px);
+}
+
+.hebat-cal-cell.other-month {
+  opacity: 0.32;
+  background: transparent;
+  border-color: transparent;
+}
+
+.hebat-cal-cell.is-today {
+  border-color: var(--color-accent);
+  background: var(--color-paper-card);
+  font-weight: 700;
+}
+
+.hebat-cal-cell.is-today .hebat-cal-day-num {
+  color: var(--color-accent);
+}
+
+.hebat-cal-cell.is-selected {
+  border-color: var(--color-accent);
+  background: var(--tint-moss);
+  box-shadow: 0 0 0 1.5px var(--color-accent);
+}
+
+.hebat-cal-day-num {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1;
+}
+
+.hebat-cal-dots {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.hebat-cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.hebat-cal-dot.urgent {
+  background: #dc2626;
+  box-shadow: 0 0 4px rgba(220, 38, 38, 0.5);
+}
+
+.hebat-cal-dot.upcoming {
+  background: var(--color-honey);
+  box-shadow: 0 0 4px rgba(217, 119, 6, 0.4);
+}
+
+.hebat-cal-dot.done {
+  background: #10b981;
+}
+
+.hebat-cal-count-badge {
+  font-family: var(--font-label);
+  font-size: 0.62rem;
+  line-height: 1;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* Selected Day Drawer */
+.hebat-cal-drawer {
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+}
+
+.hebat-cal-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hebat-cal-drawer-tag {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.hebat-cal-drawer-count {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--tint-moss);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+.hebat-cal-empty-drawer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.hebat-cal-empty-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--tint-moss);
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hebat-cal-empty-drawer p {
+  margin: 0;
+}
+
+.hebat-cal-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.hebat-cal-event-card {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: var(--transition);
+}
+
+.hebat-cal-event-card:hover {
+  border-color: var(--color-rule-2);
+}
+
+.hebat-cal-event-card.completed {
+  border-left: 3px solid #10b981;
+  background: rgba(16, 185, 129, 0.04);
+}
+
+.hebat-cal-event-card.skipped {
+  border-left: 3px solid #94a3b8;
+  opacity: 0.7;
+}
+
+.hebat-cal-event-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.hebat-cal-event-type-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--tint-moss);
+  color: var(--color-accent);
+}
+
+.hebat-cal-event-type-icon.quiz {
+  background: rgba(217, 119, 6, 0.12);
+  color: var(--color-honey);
+}
+
+.hebat-cal-event-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.hebat-cal-event-title {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hebat-cal-event-title:hover {
+  color: var(--color-accent);
+}
+
+.hebat-cal-event-title.title-done {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.hebat-cal-event-meta {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hebat-cal-event-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   COURSE SPECIMEN CARDS (F6 Catalogue Grid)
+   ========================================================================== */
+.hebat-courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Compact Course Cards on Dashboard */
+.hebat-courses-grid.compact-grid {
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 820px) {
+  .hebat-courses-grid.compact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hebat-specimen-card.compact {
+  box-shadow: var(--shadow-card);
+  min-height: 155px;
+}
+
+.hebat-specimen-card.compact .hebat-card-band {
+  height: 72px;
+  padding: 0.75rem 1rem;
+}
+
+.hebat-specimen-card.compact .hebat-card-content {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.hebat-specimen-card.compact .hebat-card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.38;
+  margin: 0 0 0.85rem 0;
+  min-height: 48px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hebat-card-compact-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--color-rule);
+  margin-top: auto;
+}
+
+.hebat-card-footer-meta {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+}
+
+.hebat-card-enter-action {
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: transform 0.15s ease;
+}
+
+.hebat-specimen-card:hover .hebat-card-enter-action {
+  transform: translateX(3px);
+  color: var(--color-accent-press);
+}
+
+.hebat-specimen-card {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  overflow: visible;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  box-shadow: var(--shadow-card);
+  position: relative;
+  cursor: pointer;
+}
+
+.hebat-specimen-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-rule-2);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.hebat-specimen-card.is-hidden-course {
+  border-style: dashed;
+  background: var(--color-paper);
+}
+
+.hebat-specimen-card.is-hidden-course .hebat-card-band {
+  filter: grayscale(0.25);
+  opacity: 0.9;
+}
+
+.hebat-card-band {
+  height: 84px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative;
+  border-top-left-radius: var(--radius-card);
+  border-top-right-radius: var(--radius-card);
+  overflow: visible;
+}
+
+.hebat-card-band-left {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  max-width: calc(100% - 75px);
+}
+
+.hebat-specimen-tag {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+.hebat-specimen-tag.code {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hebat-hidden-pill {
+  font-family: var(--font-label);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background: rgba(185, 28, 28, 0.9);
+  color: #ffffff;
+  backdrop-filter: blur(6px);
+  font-weight: 600;
+}
+
+/* Card Action Buttons (Star & 3-Dots Menu) */
+.hebat-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  position: relative;
+  z-index: 10;
+}
+
+.hebat-card-action-btn {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 9999px;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #2b2823;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  padding: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.hebat-card-action-btn:hover {
+  background: #ffffff;
+  color: #12100e;
+  transform: scale(1.06);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
+}
+
+.hebat-card-action-btn.star-btn.starred {
+  color: #d97706;
+  background: rgba(255, 251, 235, 0.95);
+  border-color: rgba(253, 230, 138, 0.9);
+}
+
+.hebat-card-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.hebat-card-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  background: #ffffff;
+  border: 1px solid var(--color-rule-2);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  min-width: 220px;
+  padding: 0.4rem 0;
+  z-index: 50;
+  display: none;
+  font-family: var(--font-body);
+  animation: hebatDropdownFadeIn 0.15s ease-out forwards;
+}
+
+[data-hebat-theme="dark"] .hebat-card-dropdown {
+  background: #232720;
+  border-color: #3d4336;
+}
+
+.hebat-card-dropdown.show {
+  display: block;
+}
+
+.hebat-card-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+
+.hebat-card-dropdown-item:hover {
+  background: var(--color-paper);
+  color: var(--color-accent);
+}
+
+.hebat-card-title-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.hebat-card-title-link:hover .hebat-card-title {
+  color: var(--color-accent);
+}
+
+/* Restore Action Strip on Hidden Cards */
+.hebat-restore-strip {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--color-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hebat-restore-hint {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.hebat-card-restore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-paper-card);
+  border: 1px solid var(--color-rule-2);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.hebat-card-restore-btn:hover {
+  background: var(--color-accent);
+  color: #ffffff;
+  border-color: var(--color-accent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.hebat-card-content {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.hebat-card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  line-height: 1.35;
+  margin: 0 0 0.5rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hebat-card-instructor {
+  font-size: 0.8rem;
+  color: var(--color-muted);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hebat-progress-wrap {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--color-rule);
+}
+
+.hebat-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  margin-bottom: 0.35rem;
+}
+
+.hebat-progress-track {
+  height: 5px;
+  background: var(--color-paper-3);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.hebat-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-honey) 100%);
+  border-radius: var(--radius-pill);
+}
+
+/* List View Variant */
+.hebat-courses-grid.list-view {
+  grid-template-columns: 1fr;
+}
+
+.hebat-courses-grid.list-view .hebat-specimen-card {
+  flex-direction: row;
+  align-items: center;
+}
+
+.hebat-courses-grid.list-view .hebat-card-band {
+  width: 140px;
+  height: 100%;
+  border-right: 1px solid var(--color-rule);
+}
+
+/* ==========================================================================
+   DEADLINE RADAR & SIDEBAR WIDGETS
+   ========================================================================== */
+.hebat-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hebat-widget {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: 1.4rem;
+  box-shadow: var(--shadow-card);
+}
+
+.hebat-widget-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hebat-widget-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hebat-deadlines-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hebat-deadline-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-left: 3px solid var(--color-accent);
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+.hebat-deadlines-filter-bar {
+  display: flex;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+  background: var(--color-paper);
+  padding: 0.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-rule);
+}
+
+.hebat-dl-tab {
+  flex: 1;
+  padding: 0.32rem 0.45rem;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-align: center;
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.hebat-dl-tab:hover {
+  color: var(--color-ink);
+}
+
+.hebat-dl-tab.active {
+  background: var(--color-paper-2);
+  color: var(--color-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.hebat-dl-empty-state {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hebat-dl-empty-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--tint-moss);
+  color: var(--color-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.hebat-dl-empty-state p {
+  margin: 0;
+}
+
+.hebat-deadlines-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hebat-deadline-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-left: 3px solid var(--color-accent);
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.hebat-deadline-card:hover {
+  transform: translateX(3px);
+  border-color: var(--color-rule-2);
+}
+
+.hebat-deadline-card.urgent {
+  border-left-color: var(--color-accent-2);
+  background: var(--status-urgent-bg);
+}
+
+.hebat-deadline-card.warning {
+  border-left-color: var(--color-honey);
+  background: var(--status-warning-bg);
+}
+
+.hebat-deadline-card.overdue {
+  border-left-color: var(--status-overdue-text);
+  background: var(--status-overdue-bg);
+}
+
+.hebat-deadline-card.overdue:hover {
+  border-color: var(--status-overdue-text);
+}
+
+.hebat-deadline-card.completed {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.03);
+}
+
+.hebat-deadline-card.skipped {
+  border-left-color: #94a3b8;
+  opacity: 0.68;
+  background: rgba(148, 163, 184, 0.04);
+}
+
+.hebat-deadline-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.hebat-deadline-title-link {
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+  min-width: 0;
+}
+
+.hebat-deadline-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+
+.hebat-deadline-title.title-done {
+  text-decoration: line-through;
+  color: var(--color-muted);
+}
+
+.hebat-deadline-chip {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.hebat-deadline-chip.urgent {
+  background: var(--status-urgent-rule);
+  color: var(--status-urgent-text);
+  font-weight: 600;
+}
+
+.hebat-deadline-chip.warning {
+  background: var(--status-warning-rule);
+  color: var(--status-warning-text);
+  font-weight: 600;
+}
+
+.hebat-deadline-chip.overdue {
+  background: var(--status-overdue-bg);
+  color: var(--status-overdue-text);
+  border: 1px solid var(--status-overdue-rule);
+  font-weight: 600;
+}
+
+.hebat-deadline-chip.normal {
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+  border: 1px solid var(--color-rule);
+}
+
+.hebat-deadline-chip.completed {
+  background: rgba(16, 185, 129, 0.15);
+  color: #065f46;
+  font-weight: 600;
+}
+
+.hebat-deadline-chip.skipped {
+  background: rgba(148, 163, 184, 0.2);
+  color: #475569;
+  font-weight: 600;
+}
+
+.hebat-deadline-sub {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+.hebat-deadline-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.65rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--color-rule);
+}
+
+.hebat-deadline-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  transition: all 0.15s ease;
+}
+
+.hebat-deadline-action-btn:hover {
+  transform: translateY(-1px);
+}
+
+.hebat-deadline-action-btn.done-btn:hover {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #059669;
+}
+
+.hebat-deadline-action-btn.done-btn.active {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+.hebat-deadline-action-btn.skip-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  color: #475569;
+}
+
+.hebat-deadline-action-btn.skip-btn.active {
+  background: #94a3b8;
+  border-color: #94a3b8;
+  color: #ffffff;
+}
+
+/* Quick Campus Portals */
+.hebat-portals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.hebat-portal-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 8px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  text-decoration: none;
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: var(--transition);
+}
+
+.hebat-portal-item:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--tint-moss);
+}
+
+/* ==========================================================================
+   MY COURSES HUB & TOOLBAR
+   ========================================================================== */
+.hebat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  padding: 0.85rem 1.25rem;
+  border-radius: var(--radius-card);
+}
+
+.hebat-search-wrapper {
+  flex: 1;
+  min-width: 260px;
+  position: relative;
+}
+
+.hebat-search-input {
+  width: 100%;
+  padding: 0.6rem 1rem 0.6rem 2.4rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 0.85rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.hebat-search-input:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--tint-moss);
+}
+
+.hebat-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-muted);
+}
+
+.hebat-filter-pills {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.hebat-pill {
+  font-family: var(--font-label);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper);
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.hebat-pill:hover {
+  color: var(--color-ink);
+  border-color: var(--color-rule-2);
+}
+
+.hebat-pill.active {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border-color: var(--color-accent);
+}
+
+.hebat-view-btns {
+  display: flex;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  padding: 2px;
+}
+
+.hebat-view-btn {
+  padding: 0.35rem 0.65rem;
+  border: none;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.hebat-view-btn.active {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+/* ==========================================================================
+   PAGE TYPE 3: COURSE SINGLE VIEW (/course/view.php?id=...)
+   ========================================================================== */
+.hebat-course-view {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hebat-course-header-card {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  padding: 2rem 2.5rem;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.hebat-course-header-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-honey) 100%);
+}
+
+.hebat-course-breadcrumb {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hebat-course-breadcrumb a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.hebat-course-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.hebat-course-title-main {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  line-height: 1.2;
+  margin: 0 0 0.85rem 0;
+}
+
+.hebat-course-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.hebat-badge-item {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  color: var(--color-ink);
+}
+
+.hebat-badge-item.highlight {
+  background: var(--tint-moss);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Quick Actions in Course View */
+.hebat-course-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.hebat-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.hebat-action-btn.solid {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  border: 1px solid transparent;
+}
+
+.hebat-action-btn.solid:hover {
+  background: var(--color-accent-press);
+}
+
+.hebat-action-btn.ghost {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+}
+
+.hebat-action-btn.ghost:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  background: var(--tint-moss);
+}
+
+/* Course Sections List */
+.hebat-sections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.hebat-section-block {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: 1.5rem 1.75rem;
+  box-shadow: var(--shadow-card);
+}
+
+.hebat-section-block-head {
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hebat-section-block-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  margin: 0 0 0.35rem 0;
+}
+
+.hebat-section-block-desc {
+  font-size: 0.88rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Activities within a Section */
+.hebat-activities-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hebat-activity-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1.15rem;
+  border-radius: 8px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+.hebat-activity-item:hover {
+  transform: translateX(4px);
+  border-color: var(--color-rule-2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.hebat-activity-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hebat-act-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.hebat-act-icon.assign {
+  background: var(--tint-clay);
+  color: var(--color-accent-2);
+  border: 1px solid rgba(184, 78, 54, 0.3);
+}
+
+.hebat-act-icon.resource {
+  background: var(--tint-moss);
+  color: var(--color-accent);
+  border: 1px solid rgba(46, 107, 72, 0.3);
+}
+
+.hebat-act-icon.quiz {
+  background: var(--tint-comb);
+  color: var(--color-honey-deep);
+  border: 1px solid rgba(224, 159, 62, 0.3);
+}
+
+.hebat-act-icon.url {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+  border: 1px solid var(--color-rule);
+}
+
+.hebat-act-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.hebat-act-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+
+.hebat-act-desc {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  margin-top: 0.15rem;
+}
+
+.hebat-act-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hebat-check-status {
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   PAGE TYPE 4: ASSIGNMENT SUBMISSION VIEW (/mod/assign/view.php?id=...)
+   ========================================================================== */
+.hebat-assign-view {
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hebat-assign-card {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule-2);
+  border-radius: var(--radius-card);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.hebat-assign-status-banner {
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid transparent;
+}
+
+.hebat-assign-status-banner.submitted {
+  background: var(--status-success-bg);
+  color: var(--status-success-text);
+  border-color: var(--status-success-rule);
+}
+
+.hebat-assign-status-banner.pending {
+  background: var(--status-warning-bg);
+  color: var(--status-warning-text);
+  border-color: var(--status-warning-rule);
+}
+
+.hebat-status-text {
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hebat-countdown-pill {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-paper);
+}
+
+.hebat-assign-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  line-height: 1.2;
+  margin: 0 0 1rem 0;
+}
+
+.hebat-instructions-box {
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+  font-size: 0.95rem;
+  color: var(--color-ink-2);
+}
+
+/* Specimen Table */
+.hebat-specimen-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2rem;
+  font-size: 0.88rem;
+}
+
+.hebat-specimen-table tr {
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.hebat-specimen-table th {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  width: 35%;
+  background: var(--color-paper);
+}
+
+.hebat-specimen-table td {
+  padding: 0.85rem 1rem;
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+/* Submit Action Button */
+.hebat-submit-action-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-rule);
+}
+
+.hebat-btn-submit-hero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 50px;
+  padding: 0 2.2rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  box-shadow: 0 4px 12px oklch(47% 0.13 140 / 0.3);
+}
+
+.hebat-btn-submit-hero:hover {
+  background: var(--color-accent-press);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px oklch(47% 0.13 140 / 0.4);
+}
+
+.hebat-submit-hint {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+/* ==========================================================================
+   PAGE TYPE 5: EDIT SUBMISSION / UPLOAD FORM VIEW
+   ========================================================================== */
+.hebat-editor-card {
+  position: relative;
+}
+
+.hebat-assign-subtitle {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-muted);
+  margin-top: -0.35rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Requirements Strip */
+.hebat-requirements-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.hebat-req-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+}
+
+.hebat-req-icon {
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Native Form Container */
+.hebat-submission-form-container {
+  margin-top: 1rem;
+}
+
+/* Adopted Moodle Form Custom Styling */
+.hebat-adopted-mform {
+  display: block !important;
+  width: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.hebat-adopted-mform fieldset {
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.hebat-adopted-mform legend.ftoggler {
+  display: none !important;
+}
+
+.hebat-adopted-mform .fitem {
+  margin-bottom: 1.5rem;
+}
+
+.hebat-adopted-mform .col-form-label {
+  display: none !important;
+}
+
+.hebat-adopted-mform .col-md-9,
+.hebat-adopted-mform .felement {
+  max-width: 100% !important;
+  width: 100% !important;
+  flex: 0 0 100% !important;
+  padding: 0 !important;
+}
+
+/* Filemanager Toolbar */
+.hebat-adopted-mform .fp-navbar {
+  margin-bottom: 0.75rem !important;
+  display: flex !important;
+  gap: 0.5rem !important;
+}
+
+.hebat-adopted-mform .filemanager-toolbar a,
+.hebat-adopted-mform .filemanager-toolbar button,
+.hebat-adopted-mform .fp-btn-add,
+.hebat-adopted-mform .fp-btn-mkdir {
+  background: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--color-rule-2) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0.4rem 0.9rem !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: var(--transition) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+}
+
+.hebat-adopted-mform .fp-btn-add:hover,
+.hebat-adopted-mform .fp-btn-mkdir:hover {
+  background: var(--tint-moss) !important;
+  border-color: var(--color-accent) !important;
+  color: var(--color-accent) !important;
+}
+
+/* Filemanager Dropzone Box */
+.hebat-adopted-mform .filemanager-container,
+.hebat-adopted-mform .filemanager-container.card {
+  background: var(--color-paper) !important;
+  border: 2px dashed var(--color-rule-2) !important;
+  border-radius: var(--radius-card) !important;
+  padding: 2.25rem 1.5rem !important;
+  text-align: center !important;
+  transition: var(--transition) !important;
+  box-shadow: none !important;
+  min-height: 160px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.hebat-adopted-mform .filemanager-container:hover,
+.hebat-adopted-mform .filemanager-container.dndupload-over {
+  border-color: var(--color-accent) !important;
+  background: var(--tint-moss) !important;
+}
+
+.hebat-adopted-mform .dndupload-message {
+  color: var(--color-ink) !important;
+  font-family: var(--font-body) !important;
+}
+
+.hebat-adopted-mform .dndupload-text {
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  color: var(--color-ink) !important;
+  margin-top: 0.5rem !important;
+}
+
+.hebat-adopted-mform .form-description {
+  font-family: var(--font-label) !important;
+  font-size: 0.72rem !important;
+  color: var(--color-muted) !important;
+  margin-top: 0.75rem !important;
+}
+
+/* Filemanager Uploaded Files List */
+.hebat-adopted-mform .fp-content {
+  width: 100% !important;
+  margin-top: 1rem !important;
+}
+
+.hebat-adopted-mform .fp-file {
+  background: var(--color-paper-2) !important;
+  border: 1px solid var(--color-rule) !important;
+  border-radius: 8px !important;
+  padding: 0.5rem !important;
+}
+
+/* Action Buttons Area */
+.hebat-adopted-mform #fgroup_id_buttonar,
+.hebat-adopted-mform .fitem_actionbuttons {
+  margin-top: 2rem !important;
+  padding-top: 1.5rem !important;
+  border-top: 1px solid var(--color-rule) !important;
+}
+
+.hebat-adopted-mform #fgroup_id_buttonar .felement,
+.hebat-adopted-mform .fitem_actionbuttons .felement,
+.hebat-adopted-mform .form-inline.felement {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 0.85rem !important;
+  margin: 0 !important;
+}
+
+/* Simpan Perubahan Button (#id_submitbutton) */
+.hebat-adopted-mform input[type="submit"]#id_submitbutton,
+.hebat-adopted-mform button#id_submitbutton,
+.hebat-adopted-mform .btn-primary[name="submitbutton"] {
+  background: var(--color-accent) !important;
+  color: var(--color-accent-ink) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0.65rem 2rem !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  box-shadow: 0 4px 12px oklch(47% 0.13 140 / 0.3) !important;
+}
+
+.hebat-adopted-mform input[type="submit"]#id_submitbutton:hover,
+.hebat-adopted-mform button#id_submitbutton:hover {
+  background: var(--color-accent-press) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 16px oklch(47% 0.13 140 / 0.4) !important;
+}
+
+/* Batal Button (#id_cancel) */
+.hebat-adopted-mform input[type="submit"]#id_cancel,
+.hebat-adopted-mform input[type="button"]#id_cancel,
+.hebat-adopted-mform button#id_cancel,
+.hebat-adopted-mform .btn-secondary[name="cancel"] {
+  background: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--color-rule-2) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0.65rem 1.6rem !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+.hebat-adopted-mform input[type="submit"]#id_cancel:hover,
+.hebat-adopted-mform input[type="button"]#id_cancel:hover,
+.hebat-adopted-mform button#id_cancel:hover {
+  border-color: var(--color-accent-2) !important;
+  color: var(--color-accent-2) !important;
+  background: var(--tint-clay) !important;
+}
+
+/* ==========================================================================
+   VIEW 6 & 7: USER PROFILE & EDIT PROFILE VIEWS
+   ========================================================================== */
+
+.hebat-profile-view {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-bottom: 3.5rem;
+}
+
+.hebat-profile-hero-card {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.hebat-profile-hero-main {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1.25rem;
+}
+
+.hebat-profile-avatar-wrap {
+  flex-shrink: 0;
+}
+
+.hebat-profile-avatar-large {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--color-paper);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.hebat-profile-avatar-fallback {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  border: 3px solid var(--color-paper);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.hebat-profile-hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.hebat-profile-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.hebat-profile-fullname {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--color-ink);
+  margin: 0.25rem 0 0 0;
+  line-height: 1.2;
+}
+
+.hebat-profile-subtitle {
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.hebat-profile-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+/* Bento Profile Grid */
+.hebat-profile-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.hebat-profile-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.hebat-profile-courses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.hebat-profile-course-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+  color: var(--color-ink);
+  transition: var(--transition);
+}
+
+.hebat-profile-course-item:hover {
+  background: var(--color-paper-3);
+  border-color: var(--color-accent);
+  transform: translateX(3px);
+}
+
+.hebat-profile-course-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--tint-moss);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hebat-profile-course-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.hebat-profile-course-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hebat-profile-course-sem {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}
+
+.hebat-profile-course-arrow {
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+}
+
+/* Adopted Profile Form Styling (/user/edit.php) */
+.hebat-adopted-profile-form {
+  margin-top: 1rem;
+}
+
+.hebat-adopted-profile-form fieldset {
+  border: 1px solid var(--color-rule) !important;
+  border-radius: var(--radius-card) !important;
+  padding: 1.5rem !important;
+  margin-bottom: 1.75rem !important;
+  background: var(--color-paper) !important;
+}
+
+.hebat-adopted-profile-form legend.ftoggler {
+  font-family: var(--font-display) !important;
+  font-size: 1.15rem !important;
+  color: var(--color-ink) !important;
+  font-weight: 400 !important;
+  padding: 0 0.5rem !important;
+  border: none !important;
+  width: auto !important;
+}
+
+.hebat-adopted-profile-form .fitem {
+  margin-bottom: 1.25rem !important;
+}
+
+.hebat-adopted-profile-form .col-form-label {
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  color: var(--color-ink) !important;
+  padding-bottom: 0.35rem !important;
+}
+
+.hebat-adopted-profile-form input[type="text"],
+.hebat-adopted-profile-form input[type="password"],
+.hebat-adopted-profile-form textarea,
+.hebat-adopted-profile-form select {
+  background: var(--color-paper-2) !important;
+  border: 1px solid var(--color-rule-2) !important;
+  border-radius: 8px !important;
+  padding: 0.55rem 0.85rem !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.9rem !important;
+  width: 100% !important;
+  max-width: 540px !important;
+  box-sizing: border-box !important;
+}
+
+.hebat-adopted-profile-form input:focus,
+.hebat-adopted-profile-form textarea:focus,
+.hebat-adopted-profile-form select:focus {
+  border-color: var(--color-accent) !important;
+  outline: 2px solid oklch(47% 0.13 140 / 0.25) !important;
+}
+
+.hebat-adopted-profile-form #fgroup_id_buttonar,
+.hebat-adopted-profile-form .fitem_actionbuttons {
+  margin-top: 2rem !important;
+  padding-top: 1.5rem !important;
+  border-top: 1px solid var(--color-rule) !important;
+}
+
+.hebat-adopted-profile-form #fgroup_id_buttonar .felement,
+.hebat-adopted-profile-form .fitem_actionbuttons .felement {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.85rem !important;
+}
+
+.hebat-adopted-profile-form input[type="submit"]#id_submitbutton,
+.hebat-adopted-profile-form button#id_submitbutton,
+.hebat-adopted-profile-form .btn-primary[name="submitbutton"] {
+  background: var(--color-accent) !important;
+  color: var(--color-accent-ink) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0.65rem 2rem !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+  box-shadow: 0 4px 12px oklch(47% 0.13 140 / 0.3) !important;
+}
+
+.hebat-adopted-profile-form input[type="submit"]#id_submitbutton:hover,
+.hebat-adopted-profile-form button#id_submitbutton:hover {
+  background: var(--color-accent-press) !important;
+  transform: translateY(-2px) !important;
+}
+
+.hebat-adopted-profile-form input[type="submit"]#id_cancel,
+.hebat-adopted-profile-form input[type="button"]#id_cancel,
+.hebat-adopted-profile-form button#id_cancel,
+.hebat-adopted-profile-form .btn-secondary[name="cancel"] {
+  background: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--color-rule-2) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0.65rem 1.6rem !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+.hebat-adopted-profile-form input[type="submit"]#id_cancel:hover,
+.hebat-adopted-profile-form button#id_cancel:hover {
+  border-color: var(--color-accent-2) !important;
+  color: var(--color-accent-2) !important;
+  background: var(--tint-clay) !important;
+}
+
+/* Responsive Profile Grid */
+@media (max-width: 900px) {
+  .hebat-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hebat-profile-hero-main {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+
+  .hebat-profile-tags,
+  .hebat-profile-actions {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   FLOATING TOGGLE SWITCH (Garden / Classic Mode)
+   ========================================================================== */
+#hebat-floating-toggle {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  font-family: var(--font-label);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--color-rule-2);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s, opacity 0.2s;
+  user-select: none;
+  opacity: 0.92;
+}
+
+#hebat-floating-toggle:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+  opacity: 1;
+}
+
+.hebat-toggle-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px var(--color-accent);
+}
+
+/* ==========================================================================
+   HEBAT GARDEN OVERLAY (For General / Unhandled Moodle Pages)
+   Applied on: Quizzes (/mod/quiz/), Resources (/mod/resource/),
+   Forums (/mod/forum/), User Profile (/user/), Gradebook, Announcements, etc.
+   Preserves 100% of native Moodle HTML & functionality while applying
+   the Hallmark Theme: Garden aesthetic.
+   ========================================================================== */
+
+body.hebat-garden-overlay {
+  background-color: var(--color-paper) !important;
+  color: var(--color-ink-2) !important;
+  font-family: var(--font-body) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ensure our Hallmark Masthead sits neatly at the top */
+body.hebat-garden-overlay #hebat-modern-app {
+  min-height: auto !important;
+  background-color: transparent !important;
+  margin-bottom: 1.5rem;
+}
+
+/* Hide Moodle's native duplicate top navbars when overlay is active */
+body.hebat-garden-overlay nav.fixed-top,
+body.hebat-garden-overlay .navbar.navbar-bootswatch,
+body.hebat-garden-overlay #header.navbar {
+  display: none !important;
+}
+
+/* Offset page container to account for sticky Hallmark Masthead */
+body.hebat-garden-overlay #page-wrapper,
+body.hebat-garden-overlay #page {
+  max-width: 1360px !important;
+  margin: 0 auto !important;
+  padding: 0 1.5rem 3rem 1.5rem !important;
+  background: transparent !important;
+}
+
+/* Page Header & Breadcrumb */
+body.hebat-garden-overlay #page-header {
+  background: var(--color-paper-2) !important;
+  border: 1px solid var(--color-rule) !important;
+  border-radius: var(--radius-card) !important;
+  padding: 1.5rem 1.75rem !important;
+  margin-bottom: 1.5rem !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+body.hebat-garden-overlay #page-header h1,
+body.hebat-garden-overlay #page-header h2,
+body.hebat-garden-overlay .page-header-headings h1,
+body.hebat-garden-overlay .page-header-headings h2 {
+  font-family: var(--font-display) !important;
+  color: var(--color-ink) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em !important;
+  margin: 0.5rem 0 !important;
+}
+
+body.hebat-garden-overlay .breadcrumb {
+  background: transparent !important;
+  padding: 0 !important;
+  margin-bottom: 0.5rem !important;
+  font-family: var(--font-label) !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.05em !important;
+}
+
+body.hebat-garden-overlay .breadcrumb a {
+  color: var(--color-muted) !important;
+  text-decoration: none !important;
+}
+
+body.hebat-garden-overlay .breadcrumb a:hover {
+  color: var(--color-accent) !important;
+}
+
+body.hebat-garden-overlay .breadcrumb-item.active {
+  color: var(--color-ink) !important;
+  font-weight: 600 !important;
+}
+
+/* Card, General Box, and Question Styling */
+body.hebat-garden-overlay .card,
+body.hebat-garden-overlay .box.generalbox,
+body.hebat-garden-overlay .que,
+body.hebat-garden-overlay #region-main .region-main-content {
+  background: var(--color-paper-2) !important;
+  border: 1px solid var(--color-rule) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: var(--shadow-card) !important;
+  color: var(--color-ink-2) !important;
+}
+
+body.hebat-garden-overlay .card-body {
+  padding: 1.5rem !important;
+}
+
+/* Moodle Quiz Question Blocks */
+body.hebat-garden-overlay .que {
+  margin-bottom: 1.5rem !important;
+  overflow: hidden !important;
+}
+
+body.hebat-garden-overlay .que .info {
+  background: var(--color-paper-3) !important;
+  border-bottom: 1px solid var(--color-rule) !important;
+  padding: 1rem 1.25rem !important;
+  font-family: var(--font-label) !important;
+  font-size: 0.8rem !important;
+  color: var(--color-muted) !important;
+}
+
+body.hebat-garden-overlay .que .content {
+  padding: 1.25rem 1.5rem !important;
+}
+
+body.hebat-garden-overlay .que .formulation {
+  background: transparent !important;
+  color: var(--color-ink) !important;
+  font-size: 0.95rem !important;
+  line-height: 1.6 !important;
+}
+
+/* Tables (Grading, Submissions, Logs) */
+body.hebat-garden-overlay table.generaltable {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: var(--color-paper-2) !important;
+  border: 1px solid var(--color-rule) !important;
+  border-radius: var(--radius-card) !important;
+  overflow: hidden !important;
+  margin: 1.5rem 0 !important;
+}
+
+body.hebat-garden-overlay table.generaltable th {
+  background: var(--color-paper-3) !important;
+  font-family: var(--font-label) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--color-muted) !important;
+  padding: 0.85rem 1.25rem !important;
+  border-bottom: 1px solid var(--color-rule) !important;
+}
+
+body.hebat-garden-overlay table.generaltable td {
+  padding: 0.85rem 1.25rem !important;
+  border-bottom: 1px solid var(--color-rule) !important;
+  color: var(--color-ink-2) !important;
+  font-size: 0.9rem !important;
+}
+
+body.hebat-garden-overlay table.generaltable tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Primary & Secondary Buttons */
+body.hebat-garden-overlay .btn-primary,
+body.hebat-garden-overlay input[type="submit"].btn-primary,
+body.hebat-garden-overlay button.btn-primary {
+  background: var(--color-accent) !important;
+  color: var(--color-accent-ink) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0.55rem 1.4rem !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 12px oklch(47% 0.13 140 / 0.25) !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+body.hebat-garden-overlay .btn-primary:hover,
+body.hebat-garden-overlay input[type="submit"].btn-primary:hover,
+body.hebat-garden-overlay button.btn-primary:hover {
+  background: var(--color-accent-press) !important;
+  transform: translateY(-1px) !important;
+}
+
+body.hebat-garden-overlay .btn-secondary,
+body.hebat-garden-overlay .btn-default,
+body.hebat-garden-overlay input[type="submit"].btn-secondary,
+body.hebat-garden-overlay button.btn-secondary {
+  background: var(--color-paper) !important;
+  color: var(--color-ink) !important;
+  border: 1px solid var(--color-rule-2) !important;
+  border-radius: var(--radius-pill) !important;
+  padding: 0.55rem 1.25rem !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: var(--transition) !important;
+}
+
+body.hebat-garden-overlay .btn-secondary:hover,
+body.hebat-garden-overlay button.btn-secondary:hover {
+  background: var(--color-paper-3) !important;
+  border-color: var(--color-accent) !important;
+}
+
+/* Form Controls (Inputs, Select, Textarea) */
+body.hebat-garden-overlay input[type="text"],
+body.hebat-garden-overlay input[type="password"],
+body.hebat-garden-overlay textarea,
+body.hebat-garden-overlay select.custom-select,
+body.hebat-garden-overlay select.form-control {
+  background: var(--color-paper) !important;
+  border: 1px solid var(--color-rule-2) !important;
+  border-radius: 8px !important;
+  padding: 0.5rem 0.75rem !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.9rem !important;
+}
+
+body.hebat-garden-overlay input[type="text"]:focus,
+body.hebat-garden-overlay textarea:focus,
+body.hebat-garden-overlay select:focus {
+  border-color: var(--color-accent) !important;
+  outline: 2px solid oklch(47% 0.13 140 / 0.25) !important;
+}
+
+/* Alert boxes (Notice, Warning, Info) */
+body.hebat-garden-overlay .alert {
+  border-radius: var(--radius-card) !important;
+  border: 1px solid var(--color-rule) !important;
+  font-size: 0.88rem !important;
+  padding: 1rem 1.25rem !important;
+}
+
+body.hebat-garden-overlay .alert-info {
+  background: var(--tint-moss) !important;
+  border-color: var(--color-accent) !important;
+  color: var(--color-ink) !important;
+}
+
+body.hebat-garden-overlay .alert-warning {
+  background: var(--status-warning-bg) !important;
+  border-color: var(--status-warning-rule) !important;
+  color: var(--status-warning-text) !important;
+}
+
+body.hebat-garden-overlay .alert-danger {
+  background: var(--status-urgent-bg) !important;
+  border-color: var(--status-urgent-rule) !important;
+  color: var(--status-urgent-text) !important;
+}
+
+/* ==========================================================================
+   HIDE MOODLE NATIVE DRAWERS & TOGGLER TABS
+   ========================================================================== */
+body.hebat-modern-active .drawer-toggler,
+body.hebat-modern-active .drawer,
+body.hebat-modern-active [data-region="drawer"],
+body.hebat-modern-active #theme_boost-drawers-courseindex,
+body.hebat-modern-active #theme_boost-drawers-blocks,
+body.hebat-modern-active .drawer-left-toggle,
+body.hebat-modern-active .drawer-right-toggle,
+body.hebat-modern-active button[data-toggler="drawers"],
+body.hebat-modern-active button[data-action="opendrawer"],
+body.hebat-modern-active button[data-action="closedrawer"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: -9999 !important;
+}
+
+/* ==========================================================================
+   RECENTLY ACCESSED ITEMS WIDGET (Dashboard)
+   ========================================================================== */
+.hebat-recent-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.hebat-recent-item-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+.hebat-recent-item-card:hover {
+  background: var(--color-paper-card);
+  border-color: var(--color-rule-2);
+  transform: translateX(3px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.hebat-recent-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--color-paper-3);
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hebat-recent-icon.assign {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.hebat-recent-icon.quiz {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.hebat-recent-icon.url {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.hebat-recent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.hebat-recent-title {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hebat-recent-item-card:hover .hebat-recent-title {
+  color: var(--color-accent);
+}
+
+.hebat-recent-course {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hebat-recent-arrow {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  transition: transform 0.15s ease;
+}
+
+.hebat-recent-item-card:hover .hebat-recent-arrow {
+  color: var(--color-accent);
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   COURSE INDEX SIDEBAR & WORKSPACE
+   ========================================================================== */
+.hebat-course-workspace {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 2rem;
+  align-items: flex-start;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.hebat-course-workspace.index-collapsed {
+  grid-template-columns: 1fr;
+}
+
+.hebat-course-workspace.index-collapsed .hebat-course-index-sidebar {
+  display: none;
+}
+
+.hebat-course-index-sidebar {
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-card);
+  position: sticky;
+  top: 1.5rem;
+  max-height: calc(100vh - 3rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.hebat-index-sidebar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-rule);
+  margin-bottom: 1rem;
+}
+
+.hebat-index-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.hebat-index-label {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.hebat-index-counter {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hebat-index-close-btn {
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 6px;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hebat-index-close-btn:hover {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+.hebat-index-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.hebat-index-section-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hebat-index-section-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--color-ink-2);
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.15s ease;
+}
+
+.hebat-index-section-link:hover {
+  background: var(--color-paper);
+  color: var(--color-accent);
+}
+
+.hebat-index-section-group.active > .hebat-index-section-link {
+  background: var(--tint-moss);
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.hebat-index-bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-rule-2);
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.hebat-index-section-group.active .hebat-index-bullet {
+  background: var(--color-accent);
+  transform: scale(1.3);
+}
+
+.hebat-index-section-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hebat-index-act-count {
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  color: var(--color-muted);
+  background: var(--color-paper-3);
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+}
+
+.hebat-index-activities-sub {
+  margin-left: 1.4rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--color-rule);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hebat-index-activity-subitem {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.76rem;
+  color: var(--color-muted);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.12s ease;
+}
+
+.hebat-index-activity-subitem:hover {
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+
+.hebat-index-act-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.hebat-index-act-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.hebat-index-act-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Floating Course Index Toggle Button (when sidebar is closed) */
+.hebat-floating-drawer-toggle {
+  position: fixed;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule-2);
+  border-left: none;
+  border-top-right-radius: 999px;
+  border-bottom-right-radius: 999px;
+  padding: 0.65rem 0.85rem 0.65rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-label);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  box-shadow: 2px 4px 12px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.2s ease;
+}
+
+.hebat-floating-drawer-toggle:hover {
+  background: var(--color-accent);
+  color: #ffffff;
+  padding-left: 0.75rem;
+}
+
+.hebat-floating-drawer-toggle.hidden {
+  display: none !important;
+}
+
+@media (max-width: 960px) {
+  .hebat-course-workspace {
+    grid-template-columns: 1fr;
+  }
+  .hebat-course-index-sidebar {
+    display: none;
+  }
+  .hebat-course-workspace.index-open .hebat-course-index-sidebar {
+    display: block;
+  }
+}

@@ -1,0 +1,235 @@
+/* Popup Styling (Hallmark Garden Theme) */
+@import url('https://fonts.googleapis.com/css2?family=Young+Serif&family=Hanken+Grotesk:wght@500;600;700&family=Geist+Mono:wght@500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+}
+
+body {
+  width: 320px;
+  background-color: #faf7f2;
+  color: #1b2921;
+}
+
+.popup-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-header {
+  background: #1b2921;
+  padding: 1.15rem 1.25rem;
+  color: #faf7f2;
+  border-bottom: 2px solid #2d6a4f;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.brand-title {
+  font-family: 'Young Serif', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #faf7f2;
+}
+
+.brand-subtitle {
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.68rem;
+  color: #a4b8ab;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.popup-body {
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.control-card {
+  background: #ffffff;
+  border: 1px solid #d4dbd1;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+}
+
+.control-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.control-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1b2921;
+}
+
+.control-desc {
+  font-size: 0.7rem;
+  color: #566c5e;
+}
+
+/* Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #cbd5e1;
+  transition: 0.2s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.2s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #2d6a4f;
+}
+
+input:checked + .slider:before {
+  transform: translateX(18px);
+}
+
+/* Theme Selection */
+.setting-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.group-label {
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #566c5e;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.theme-btn {
+  background: #ffffff;
+  border: 1px solid #d4dbd1;
+  border-radius: 8px;
+  padding: 0.6rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1b2921;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.theme-btn:hover {
+  border-color: #2d6a4f;
+  background: #f3eee6;
+}
+
+.theme-btn.active {
+  border-color: #2d6a4f;
+  background: rgba(45, 106, 79, 0.12);
+  color: #2d6a4f;
+}
+
+.theme-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+}
+
+.theme-icon svg {
+  display: block;
+}
+
+/* Quick Action */
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: #2d6a4f;
+  color: #ffffff;
+}
+
+.primary-btn:hover {
+  background: #22513c;
+}
+
+/* Footer */
+.popup-footer {
+  padding: 0.75rem 1.25rem;
+  background: #f3eee6;
+  border-top: 1px solid #d4dbd1;
+  text-align: center;
+  font-family: 'Geist Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #566c5e;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}

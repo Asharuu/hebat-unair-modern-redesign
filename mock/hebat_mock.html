@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | HEBAT E-Learning UNAIR (Mock Sandbox)</title>
+  
+  <!-- Content script CSS directly included for local sandbox preview -->
+  <link rel="stylesheet" href="../content/content.css">
+  <style>
+    /* Classic Moodle Fallback Styles for Mock Testing */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      margin: 0;
+      background-color: #f2f4f8;
+      color: #373a3c;
+    }
+    .moodle-navbar {
+      background-color: #0b3b70;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .moodle-brand {
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    .userbutton {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .moodle-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+    .moodle-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .dashboard-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      background: #fafafa;
+    }
+    .coursename a {
+      color: #0b3b70;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .categoryname {
+      color: #6c757d;
+      font-size: 0.85rem;
+    }
+    .timeline-event-list-item {
+      padding: 0.75rem;
+      border-bottom: 1px solid #eee;
+    }
+    .timeline-event-list-item a {
+      font-weight: bold;
+      color: #0275d8;
+      text-decoration: none;
+    }
+    .event-date {
+      color: #d9534f;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Classic Moodle Topbar -->
+  <header class="moodle-navbar">
+    <div class="moodle-brand">HEBAT E-Learning UNAIR (Classic Moodle)</div>
+    <div class="userbutton">
+      <span class="usertext fullname">Ahmad Rizky Pratama</span>
+      <span class="user-role" style="font-size:0.8rem; color:#fde047;">(Mahasiswa)</span>
+    </div>
+  </header>
+
+  <!-- Classic Moodle Main Layout -->
+  <div class="moodle-container">
+    
+    <!-- Left: Course Overview -->
+    <main>
+      <div class="moodle-card">
+        <h2 style="font-size: 1.3rem; margin-top: 0;">Course overview</h2>
+        
+        <div class="dashboard-card">
+          <div class="categoryname">Fakultas Teknologi Maju dan Multidisiplin • Semester Ganjil</div>
+          <div class="coursename">
+            <a href="hebat_course_mock.html">
+              Jaringan Komputer (Praktikum) - Kelas TI-B2
+            </a>
+          </div>
+          <div class="instructor" style="font-size:0.85rem; color:#555; margin-top:4px;">
+            Dosen: Bayu Wicaksono, M.Kom.
+          </div>
+          <div class="progress" style="margin-top:8px;">
+            <div class="progress-bar" style="width: 80%;" aria-valuenow="80"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="categoryname">Fakultas Teknologi Maju dan Multidisiplin • Semester Ganjil</div>
+          <div class="coursename">
+            <a href="https://hebat.elearning.unair.ac.id/course/view.php?id=102">
+              Rekayasa Perangkat Lunak (Software Engineering) - Kelas B
+            </a>
+          </div>
+          <div class="instructor" style="font-size:0.85rem; color:#555; margin-top:4px;">
+            Dosen: Siti Nurhaliza, S.Kom., M.Cs.
+          </div>
+          <div class="progress" style="margin-top:8px;">
+            <div class="progress-bar" style="width: 65%;" aria-valuenow="65"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="categoryname">Fakultas Teknologi Maju dan Multidisiplin • Semester Ganjil</div>
+          <div class="coursename">
+            <a href="https://hebat.elearning.unair.ac.id/course/view.php?id=103">
+              Pemrograman Web & Mobile Terapan - Kelas A
+            </a>
+          </div>
+          <div class="instructor" style="font-size:0.85rem; color:#555; margin-top:4px;">
+            Dosen: Agus Prasetyo, M.T.
+          </div>
+          <div class="progress" style="margin-top:8px;">
+            <div class="progress-bar" style="width: 100%;" aria-valuenow="100"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="categoryname">Fakultas Teknologi Maju dan Multidisiplin • Semester Ganjil</div>
+          <div class="coursename">
+            <a href="https://hebat.elearning.unair.ac.id/course/view.php?id=104">
+              Kecerdasan Buatan & Machine Learning - Kelas C
+            </a>
+          </div>
+          <div class="instructor" style="font-size:0.85rem; color:#555; margin-top:4px;">
+            Dosen: Prof. Hendra Wijaya, Ph.D.
+          </div>
+          <div class="progress" style="margin-top:8px;">
+            <div class="progress-bar" style="width: 45%;" aria-valuenow="45"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="categoryname">Universitas Airlangga • Mata Kuliah Wajib Umum (MKWU)</div>
+          <div class="coursename">
+            <a href="https://hebat.elearning.unair.ac.id/course/view.php?id=105">
+              Kewarganegaraan & Karakter UNAIR (HEBAT)
+            </a>
+          </div>
+          <div class="instructor" style="font-size:0.85rem; color:#555; margin-top:4px;">
+            Dosen: Dra. Anisa Rahmawati, M.Hum.
+          </div>
+          <div class="progress" style="margin-top:8px;">
+            <div class="progress-bar" style="width: 100%;" aria-valuenow="100"></div>
+          </div>
+        </div>
+
+        <div class="dashboard-card">
+          <div class="categoryname">Fakultas Sains dan Teknologi • Semester Ganjil</div>
+          <div class="coursename">
+            <a href="https://hebat.elearning.unair.ac.id/course/view.php?id=106">
+              Basis Data Lanjut & Big Data Architecture
+            </a>
+          </div>
+          <div class="instructor" style="font-size:0.85rem; color:#555; margin-top:4px;">
+            Dosen: Bayu Wicaksono, M.Kom.
+          </div>
+          <div class="progress" style="margin-top:8px;">
+            <div class="progress-bar" style="width: 75%;" aria-valuenow="75"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right: Timeline / Tasks -->
+    <aside>
+      <div class="moodle-card">
+        <h3 style="font-size: 1.15rem; margin-top:0;">Timeline (Tugas Mendatang)</h3>
+        
+        <div class="timeline-event-list-item">
+          <div class="event-name">
+            <a href="hebat_assign_mock.html">
+              Tugas 1: Analisa Subnetting & Skema IP TI-B2
+            </a>
+          </div>
+          <div class="event-course text-muted" style="font-size:0.8rem; color:#666;">Jaringan Komputer (Praktikum)</div>
+          <div class="event-date">Hari Ini, 23:59 WIB</div>
+        </div>
+
+        <div class="timeline-event-list-item">
+          <div class="event-name">
+            <a href="https://hebat.elearning.unair.ac.id/mod/assign/view.php?id=502">
+              Submission Proposal Mini Project Web Architecture
+            </a>
+          </div>
+          <div class="event-course text-muted" style="font-size:0.8rem; color:#666;">Pemrograman Web</div>
+          <div class="event-date">Besok, 17:00 WIB</div>
+        </div>
+
+        <div class="timeline-event-list-item">
+          <div class="event-name">
+            <a href="https://hebat.elearning.unair.ac.id/mod/quiz/view.php?id=503">
+              Kuis 2: Neural Networks & Loss Functions
+            </a>
+          </div>
+          <div class="event-course text-muted" style="font-size:0.8rem; color:#666;">Kecerdasan Buatan</div>
+          <div class="event-date">3 Hari Lagi</div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Scripts for standalone browser testing -->
+  <script src="../content/moodle-parser.js"></script>
+  <script src="../content/content.js"></script>
+</body>
+</html>
